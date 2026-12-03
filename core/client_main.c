@@ -1,8 +1,11 @@
 #include <stdio.h>
 
 #include "protocol.h"
+#include "log.h"
 
 int main(void) {
-	printf("magic: 0x%08X, version %d\n", DACOI_MAGIC, DACOI_VERSION);
+	log_info("started version %d", 1);
+	log_error("test error");
+	log_errno("open failed");
 	return 0;
 }
