@@ -31,7 +31,7 @@ build/test_net_util: tests/test_net_util.c common/net_util.c common/log.c
 
 build/test_header: tests/test_header.c common/header.c
 	@mkdir -p build
-	$(CC) $(CFLAGS) $(LDFLAFS) $^ -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
 test: build/test_net_util build/test_header
 	./build/test_net_util

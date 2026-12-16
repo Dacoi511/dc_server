@@ -61,7 +61,7 @@ static void handle_client(int fd, const char *storage_dir) {
 	}
 
 	if (h.magic != DACOI_MAGIC || h.version != DACOI_VERSION) {
-		log_errno("bad magic or version");
+		log_error("bad magic or version");
 		return;
 	}
 
