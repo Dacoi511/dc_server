@@ -7,7 +7,7 @@
 #define DACOI_MAGIC 0x44414349u /// DACI in ascii
 #define DACOI_VERSION 1
 
-///
+/// headers
 #define DACOI_REQ_HEADER_SIZE 16 
 #define DACOI_RESP_HEADER_SIZE 10
 
@@ -37,7 +37,7 @@ struct dacoi_req_header {
 	uint8_t version;
 	uint8_t cmd;
 	uint16_t flags;
-	uint64_t payload_len; ///
+	uint64_t payload_len;
 };
 
 struct dacoi_resp_header {

@@ -17,4 +17,11 @@ build/%.o: %.c
 clean:
 	rm -rf build
 
-.PHONY: all clean
+build/test_net_util: tests/test_net_util.c common/net_util.c common/log.c
+	@mkdir -p build
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
+
+test: build/test_net_util
+	./build/test_net_util
+
+.PHONY: all clean test
