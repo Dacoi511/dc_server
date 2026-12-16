@@ -22,8 +22,12 @@ int main(void) {
 	assert(!ok(".."));
 	assert(!ok("."));
 
-	assert(!ok(".bashrc"));
+	assert(ok(".bashrc"));
+	assert(ok(".gitignore"));
+	assert(ok("..foo"));
+
 	assert(!ok("x.tmp"));
+	assert(!ok(".tmp"));
 	assert(!ok(""));
 
 	assert(!ok("a\nb"));

@@ -53,3 +53,24 @@ int recv_resp_header(int fd, struct dacoi_resp_header *h) {
 	resp_header_unpack(buf, h);
 	return 1;
 }
+
+const char *dacoi_status_str(uint16_t status) {
+	switch(status) {
+		case DACOI_OK: 
+			return "ok";
+		case DACOI_ERROR:
+			return "server error";
+		case DACOI_BAD_REQUEST:
+			return "malformed request";
+		case DACOI_BAD_NAME:
+			return "invalid file name";
+		case DACOI_TOO_LARGE:
+			return "file too large";
+		case DACOI_NO_SPACE:
+			return "not enough space on the server";
+		case DACOI_NO_FREE_NAME:
+			return "could not find a free file name";
+		default:
+			return "unknown status";
+	}
+}

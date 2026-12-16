@@ -28,7 +28,12 @@ enum dacoi_cmd {
 /// status codes
 enum dacoi_status {
 	DACOI_OK = 0,
-	DACOI_ERROR = 1
+	DACOI_ERROR = 1,
+	DACOI_BAD_REQUEST = 2,
+	DAOCI_BAD_NAME = 3,
+	DACOI_TOO_LARGE = 4,
+	DACOI_NO_SPACE = 5,
+	DACOI_NO_FREE_NAME = 6
 };
 
 /// headers

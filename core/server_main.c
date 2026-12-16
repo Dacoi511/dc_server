@@ -1,5 +1,9 @@
 #include <stdio.h>
+#include <errno.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
+#include "log.h"
 #include "server.h"
 
 int main(int argc, char **argv) {

@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
 		.fd = -1
 	};
 
-	if (cmd->parse_args(&ctx, argc - optind - 1, argv + optind + 1) < 0) {
+	if (cmd->parse_args(&ctx, argc - optind, argv + optind) < 0) {
 		return 1;
 	}
 
