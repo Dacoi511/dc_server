@@ -2,11 +2,32 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <errno.h>
+#include <signal.h>
+#include <sys/wait.h>
+#include <sys/time.h>
 
 #include "server.h"
 #include "command.h"
 #include "protocol_io.h"
 #include "log.h"
+
+static void reap_children(int sig) {
+	(void)sig;
+	int saved = errno;
+	while (waitpid(-1, NULL, WNOHANG) > 0);
+	errno = saved;
+}
+
+static void set_timeouts(int fd, int seconds) {
+	struct timeval tv = {
+		.tv_sec = seconds,
+		.tv_usec = 0
+	};
+
+	setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+	setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
+}
 
 static int listen_socket(const char *addr, const char *port) {
 	struct addrinfo hints, *res, *p;
@@ -97,6 +118,13 @@ int server_run(const char *bind_addr, const char *port, const char *storage_dir)
 	if (lfd < 0) {
 		return -1;
 	}
+	
+	struct sigaction sa = {
+		.sa_handler = reap_children,
+		.sa_flags = SA_RESTART | SA_NOCLDSTOP
+	};
+	sigemptyset(&sa.sa_mask);
+	sigaction(SIGCHLD, &sa, NULL);
 
 	log_info("listening on %s:%s", bind_addr, port);
 
@@ -106,7 +134,21 @@ int server_run(const char *bind_addr, const char *port, const char *storage_dir)
 			log_errno("accept");
 			continue;
 		}
-		handle_client(cfd, storage_dir);
+
+		pid_t pid = fork();
+		if (pid < 0) {
+			log_errno("fork");
+			close(cfd);
+			continue;
+		}
+
+		if (pid == 0) {
+			close(lfd);
+			set_timeouts(cfd, 30);
+			handle_client(cfd, storage_dir);
+			close(cfd);
+			_exit(0);
+		}
 		close(cfd);
 	}
 }
