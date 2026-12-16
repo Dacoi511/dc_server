@@ -2,20 +2,28 @@ CC = gcc
 CFLAGS = -Wall -Wextra -g -fsanitize=address,undefined -Iinclude
 LDFLAGS = -fsanitize=address,undefined
 
-SRC = $(wildcard common/*.c commands/*.c core/*.c)
-OBJ = $(SRC:%.c=build/%.o)
+COMMON_SRC = $(wildcard common/*.c commands/*.c) core/registry.c
+SERVER_SRC = core/server_main.c core/server_loop.c
+CLIENT_SRC = core/client_main.c
 
-all: build/dacoi
+COMMON_OBJ = $(COMMON_SRC:%.c=build/%.o)
+SERVER_OBJ = $(SERVER_SRC:%.c=build/%.o)
+CLIENT_OBJ = $(CLIENT_SRC:%.c=build/%.o)
+ALL_OBJ = $(COMMON_OBJ) $(SERVER_OBJ) $(CLIENT_OBJ)
 
-build/dacoi: $(OBJ)
+all: build/dacoi build/dacoi-server
+
+build/dacoi: $(CLIENT_OBJ) $(COMMON_OBJ)
+	$(CC) $(LDFLAGS) -o $@ $^
+
+build/dacoi-server: $(SERVER_OBJ) $(COMMON_OBJ)
 	$(CC) $(LDFLAGS) -o $@ $^
 
 build/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
-clean:
-	rm -rf build
+-include $(ALL_OBJ:.o=.d)
 
 build/test_net_util: tests/test_net_util.c common/net_util.c common/log.c
 	@mkdir -p build
@@ -23,10 +31,13 @@ build/test_net_util: tests/test_net_util.c common/net_util.c common/log.c
 
 build/test_header: tests/test_header.c common/header.c
 	@mkdir -p build
-	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
+	$(CC) $(CFLAGS) $(LDFLAFS) $^ -o $@
 
 test: build/test_net_util build/test_header
 	./build/test_net_util
 	./build/test_header
+
+clean:
+	rm -rf build
 
 .PHONY: all clean test
