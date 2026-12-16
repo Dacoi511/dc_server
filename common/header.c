@@ -39,7 +39,7 @@ void resp_header_pack(const struct dacoi_resp_header *h, uint8_t out[DACOI_RESP_
 	memcpy(out + 2, &len, 8);
 }
 
-void resp_header_unpack(const uint8_t in[DACOI_RESP_HEADER_SIZE]) {
+void resp_header_unpack(const uint8_t in[DACOI_RESP_HEADER_SIZE], struct dacoi_resp_header *h) {
 	uint16_t status;
 	uint64_t len;
 

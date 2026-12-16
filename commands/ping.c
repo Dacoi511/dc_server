@@ -47,4 +47,4 @@ const struct dacoi_command cmd_ping = {
 	.parse_args = ping_parse_args,
 	.run_client = ping_run_client,
 	.run_server = ping_run_server,
-}
+};

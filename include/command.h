@@ -1,7 +1,7 @@
 #ifndef DACOI_COMMAND_H
 #define DACOI_COMMAND_H
 
-#include <stdin.h>
+#include <stdint.h>
 
 #include "protocol.h"
 
