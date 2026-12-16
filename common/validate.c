@@ -8,7 +8,11 @@ int name_is_valid(const char *name, size_t len) {
 		return 0;
 	}
 
-	if (name[0] == '.') {
+	if (name[0] == '.' && len == 1) {
+		return 0;
+	}
+
+	if (len == 2 && name[0] == '.' && name[1] == '.') {
 		return 0;
 	}
 
