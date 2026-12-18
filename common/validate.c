@@ -29,3 +29,20 @@ int name_is_valid(const char *name, size_t len) {
 
 	return 1;
 }
+
+int path_is_valid(const char *path, size_t len) {
+	if (len == 0 || len > DACOI_MAX_NAME_LEN) {
+		return 0;
+	}
+
+	size_t start = 0;
+	for (size_t i = 0; i <= len; i++) {
+		if (i == len || path[i] == '/') {
+			if (!name_is_valid(path + start, i - start)) {
+				return 0;
+			}
+			start = i + 1;
+		}
+	}
+	return 1;
+}

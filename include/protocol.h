@@ -22,7 +22,9 @@ enum dacoi_cmd {
 	DACOI_CMD_PUSH = 2,
 	DACOI_CMD_PULL = 3,
 	DACOI_CMD_LS = 4,
-	DACOI_CMD_RM = 5
+	DACOI_CMD_RM = 5,
+	DACOI_CMD_MKDIR = 6,
+	DACOI_CMD_CD = 7
 };
 	
 /// status codes
@@ -30,10 +32,14 @@ enum dacoi_status {
 	DACOI_OK = 0,
 	DACOI_ERROR = 1,
 	DACOI_BAD_REQUEST = 2,
-	DAOCI_BAD_NAME = 3,
+	DACOI_BAD_NAME = 3,
 	DACOI_TOO_LARGE = 4,
 	DACOI_NO_SPACE = 5,
-	DACOI_NO_FREE_NAME = 6
+	DACOI_NO_FREE_NAME = 6,
+	DACOI_NOT_FOUND = 7,
+	DACOI_NOT_A_DIR = 8,
+	DACOI_IS_A_DIR = 9,
+	DACOI_NOT_EMPTY = 10
 };
 
 /// headers

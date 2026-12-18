@@ -17,6 +17,7 @@ struct request {
 struct cmd_ctx {
 	const char *host;
 	const char *port;
+	const char *cwd; // cwd
 	int fd; // connected socket
 	uint16_t flags; // le seteaza parse_args
 	int argc; // ce ramane (ex: filename)
@@ -28,6 +29,7 @@ struct dacoi_command {
 	const char *name;
 	const char *help;
 	uint16_t known_flags; // flaguri disponibile
+	int local_only; // 1: command is local, 0 otherwise
 	
 	int (*parse_args)(struct cmd_ctx *ctx, int argc, char **argv);
 	int (*run_client)(struct cmd_ctx *ctx);

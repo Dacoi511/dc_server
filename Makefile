@@ -37,10 +37,15 @@ build/test_validate: tests/test_validate.c common/validate.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
-test: build/test_net_util build/test_header build/test_validate
+build/test_path: tests/test_path.c common/path.c
+	@mkdir -p build
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
+
+test: build/test_net_util build/test_header build/test_validate build/test_path
 	./build/test_net_util
 	./build/test_header
 	./build/test_validate
+	./build/test_path
 
 clean:
 	rm -rf build

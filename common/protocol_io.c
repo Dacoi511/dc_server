@@ -1,4 +1,5 @@
 #include <sys/types.h>
+#include <string.h>
 
 #include "protocol_io.h"
 #include "header.h"
@@ -52,6 +53,37 @@ int recv_resp_header(int fd, struct dacoi_resp_header *h) {
 
 	resp_header_unpack(buf, h);
 	return 1;
+}
+
+int send_dir(int fd, const char *dir) {
+	size_t n = strlen(dir);
+	uint8_t len;
+
+	if (n > DACOI_MAX_NAME_LEN) {
+		return -1;
+	}
+
+	len = (uint8_t)n;
+	if (send_all(fd, &len, 1) < 0) {
+		return 1;
+	}
+	
+	return n ? send_all(fd, dir, 1) : 0;
+}
+
+int recv_dir(int fd, char *out, size_t *len) {
+	uint8_t n;
+
+	if (recv_all(fd, &n, 1) <= 0) {
+		return 0;
+	}
+
+	if (n > 0 && recv_all(fd, out, n) <= 0) {
+		return -1;
+	}
+	out[n] = '\0';
+	*len = n;
+	return 0;
 }
 
 const char *dacoi_status_str(uint16_t status) {
