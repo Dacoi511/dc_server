@@ -6,6 +6,7 @@
 
 #include "command.h"
 #include "log.h"
+#include "client_state.h"
 
 static void usage(const char *prog) {
 	fprintf(stderr, "usage: %s [-H host] [-p port] <command> [args]\ndefaults: host 127.0.0.1, port 5000\n", prog);
@@ -71,10 +72,15 @@ int main(int argc, char **argv) {
 		log_error("unknown command: %s", argv[optind]);
 		return 1;
 	}
+	
+	char cwd[DACOI_MAX_NAME_LEN + 1];
+	if (state_load_cwd(host, port, cwd, sizeof cwd) < 0)
+		return 1;
 
 	struct cmd_ctx ctx = {
 		.host = host,
 		.port = port,
+		.cwd = cwd,
 		.fd = -1
 	};
 
@@ -82,13 +88,17 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
-	ctx.fd = connect_to(host, port);
-	if (ctx.fd < 0) {
-		return 1;
-	}	
+	if (!cmd->local_only) {
+		ctx.fd = connect_to(host, port);
+		if (ctx.fd < 0) {
+			return 1;
+		}	
+	}
 
 	int rc = cmd->run_client(&ctx);
-	close(ctx.fd);
+	if (ctx.fd >= 0) {
+		close(ctx.fd);
+	}
 
 	return rc < 0 ? 1 : 0;
 }
