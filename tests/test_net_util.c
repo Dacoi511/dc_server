@@ -5,6 +5,8 @@
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <errno.h>
+#include <sys/time.h>
 
 #include "net_util.h"
 
@@ -46,6 +48,17 @@ int main(void) {
         free(buf);
         close(sv[0]);
         waitpid(pid, NULL, 0);
+
+	int p[2];
+	assert(socketpair(AF_UNIX, SOCK_STREAM, 0, p) == 0);
+	struct timeval tv = { .tv_sec = 1, .tv_usec = 0 };
+    	setsockopt(p[0], SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+    	char one;
+    	assert(recv_all(p[0], &one, 1) == -1);
+    	assert(errno == EAGAIN || errno == EWOULDBLOCK);
+    	close(p[0]);
+    	close(p[1]);
+
         puts("test_net_util: OK");
 	return 0;
 }

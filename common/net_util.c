@@ -1,6 +1,8 @@
 #include <errno.h>
 #include <sys/socket.h>
 
+#include "net_util.h"
+
 int send_all(int fd, const void *buffer, size_t n) {
 	const char *p = buffer;
 	size_t left = n;
@@ -26,7 +28,7 @@ ssize_t recv_all(int fd, void *buffer, size_t n) {
 	while (got < n) {
 		ssize_t rc = recv(fd, p + got, n - got, 0);
 		if (rc < 0) {
-			if (errno = EINTR) {
+			if (errno == EINTR) {
 				continue;
 			}
 			return -1;

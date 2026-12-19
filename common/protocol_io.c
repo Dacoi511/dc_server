@@ -65,17 +65,17 @@ int send_dir(int fd, const char *dir) {
 
 	len = (uint8_t)n;
 	if (send_all(fd, &len, 1) < 0) {
-		return 1;
+		return -1;
 	}
 	
-	return n ? send_all(fd, dir, 1) : 0;
+	return n ? send_all(fd, dir, n) : 0;
 }
 
 int recv_dir(int fd, char *out, size_t *len) {
 	uint8_t n;
 
 	if (recv_all(fd, &n, 1) <= 0) {
-		return 0;
+		return -1;
 	}
 
 	if (n > 0 && recv_all(fd, out, n) <= 0) {
@@ -102,6 +102,14 @@ const char *dacoi_status_str(uint16_t status) {
 			return "not enough space on the server";
 		case DACOI_NO_FREE_NAME:
 			return "could not find a free file name";
+		case DACOI_NOT_FOUND:
+			return "not found";
+		case DACOI_NOT_A_DIR:
+			return "not a directory";
+		case DACOI_IS_A_DIR:
+			return "is a directory";
+		case DACOI_NOT_EMPTY:
+			return "directory not empty";
 		default:
 			return "unknown status";
 	}
